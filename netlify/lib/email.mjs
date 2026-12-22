@@ -1,6 +1,8 @@
 import { createHmac } from "node:crypto";
 import { BOOKS_DIR } from "./pens.mjs";
 
+// Mailing address for the footer of every email (required by CAN-SPAM).
+export const ADDRESS = "2040 Palm Bay Rd NE, Unit 6 #237, Palm Bay, FL 32905";
 export const DOMAIN = "quincelanepress.com";
 export const SITE = "https://quincelanepress.com";
 
@@ -34,7 +36,7 @@ ${kindle}
 ${p.nextLink ? `<p style="margin:0 0 24px"><a href="${p.nextLink.href}" style="color:${p.color};font-weight:700">${p.nextLink.label}</a></p>` : ""}
 <p style="margin:24px 0 0">${p.signoff}</p>
 <hr style="border:0;border-top:1px solid #d9d4cb;margin:36px 0 16px">
-<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#6b6f6a">You’re getting this because you asked for a book from ${p.name} at ${DOMAIN}. <a href="${unsub}" style="color:#6b6f6a">Unsubscribe</a>.<br>${p.name} is published by Quince Lane Press.</p>
+<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#6b6f6a">You’re getting this because you asked for a book from ${p.name} at ${DOMAIN}. <a href="${unsub}" style="color:#6b6f6a">Unsubscribe</a>.<br>${p.name} is published by Quince Lane Press<br>${ADDRESS}</p>
 </div></body></html>`;
 
   const text = [
@@ -46,7 +48,8 @@ ${p.nextLink ? `<p style="margin:0 0 24px"><a href="${p.nextLink.href}" style="c
     strip(p.signoff),
     "",
     `You're getting this because you asked for a book from ${p.name} at ${DOMAIN}.`,
-    `Unsubscribe: ${unsub}`
+    `Unsubscribe: ${unsub}`,
+    `${p.name} is published by Quince Lane Press\n${ADDRESS}`
   ].filter((l) => l !== null).join("\n\n").replace(/\n{3,}/g, "\n\n");
 
   return { subject: p.subject, html, text };
