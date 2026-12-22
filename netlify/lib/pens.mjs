@@ -1,10 +1,15 @@
 // One entry per pen name. The landing page and the welcome email both read from here.
 // status "live" sends the book right away. "waitlist" adds the reader and sends a short note.
 
+// Resend: every reader goes in one segment, and each author has an opt-out topic.
+// A broadcast to READERS_SEGMENT scoped to an author's topic reaches only that author's readers.
+export const READERS_SEGMENT = "520b4709-b4cf-4ddc-afcb-64944e34c974";
+
 export const BOOKS_DIR = "/books/etdwfBZCil5y";
 
 export const PENS = {
   "poppy-parks": {
+    topic: "663d48c2-50a0-4d71-b393-08bdfd05f0e7",
     name: "Poppy Parks",
     first: "Poppy",
     from: "poppy",
@@ -26,6 +31,7 @@ export const PENS = {
     color: "#2f4a2b"
   },
   "cw-langdon": {
+    topic: "3c3e662a-4350-4fe8-853d-4cc121a9c1b2",
     name: "C.W. Langdon",
     first: "C.W. Langdon",
     from: "cwlangdon",
@@ -47,6 +53,7 @@ export const PENS = {
     color: "#14233a"
   },
   "hollis-teague": {
+    topic: "7341b253-1001-4310-aed2-4ce9c5d614a8",
     name: "Hollis Teague",
     first: "Hollis",
     from: "hollis",
@@ -68,6 +75,7 @@ export const PENS = {
     color: "#a8721d"
   },
   "rosa-dellinger": {
+    topic: "5361450f-0349-495f-b55d-d89b2d21de48",
     name: "Rosa Dellinger",
     first: "Rosa",
     from: "rosa",
@@ -89,6 +97,7 @@ export const PENS = {
     color: "#c56f14"
   },
   "abigail-rowe": {
+    topic: "f128bd29-b767-4006-b45a-be95b22b766c",
     name: "Abigail Rowe",
     first: "Abigail",
     from: "abigail",

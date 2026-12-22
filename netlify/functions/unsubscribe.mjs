@@ -37,10 +37,11 @@ export default async (req) => {
     );
   }
 
-  const r = await fetch(`https://api.resend.com/contacts/${encodeURIComponent(email)}`, {
+  // Opt out of this author's topic only, so their other authors keep writing.
+  const r = await fetch(`https://api.resend.com/contacts/${encodeURIComponent(email)}/topics`, {
     method: "PATCH",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ unsubscribed: true })
+    body: JSON.stringify([{ id: PENS[pen].topic, subscription: "opt_out" }])
   });
   if (!r.ok && r.status !== 404) {
     console.error("unsubscribe", r.status, await r.text());

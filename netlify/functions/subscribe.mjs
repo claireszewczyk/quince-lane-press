@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { PENS } from "../lib/pens.mjs";
+import { PENS, READERS_SEGMENT } from "../lib/pens.mjs";
 import { DOMAIN, welcomeEmail, unsubscribeUrl } from "../lib/email.mjs";
 
 const json = (status, body) =>
@@ -36,14 +36,35 @@ export default async (req) => {
   }
   const headers = { Authorization: `Bearer ${key}`, "Content-Type": "application/json" };
 
-  // Save the reader. A repeat signup is fine, so a failure here doesn't stop the email.
+  // Save the reader: one shared segment, subscribed to this author's topic only.
+  // Someone already on file (signed up for another author) gets this topic added.
+  // A failure here doesn't stop the book from going out.
+  const api = "https://api.resend.com";
+  const who = encodeURIComponent(email);
   try {
-    const r = await fetch("https://api.resend.com/contacts", {
+    const r = await fetch(`${api}/contacts`, {
       method: "POST",
       headers,
-      body: JSON.stringify({ email, unsubscribed: false, properties: { pen_name: penId } })
+      body: JSON.stringify({
+        email,
+        unsubscribed: false,
+        properties: { pen_name: penId },
+        segments: [{ id: READERS_SEGMENT }],
+        topics: [{ id: pen.topic, subscription: "opt_in" }]
+      })
     });
-    if (!r.ok) console.warn("contact", r.status, await r.text());
+    if (!r.ok) {
+      const body = await r.text();
+      console.warn("contact create", r.status, body);
+      const t = await fetch(`${api}/contacts/${who}/topics`, {
+        method: "PATCH",
+        headers,
+        body: JSON.stringify([{ id: pen.topic, subscription: "opt_in" }])
+      });
+      if (!t.ok) console.warn("contact topic", t.status, await t.text());
+      const s = await fetch(`${api}/contacts/${who}/segments/${READERS_SEGMENT}`, { method: "POST", headers });
+      if (!s.ok && s.status !== 409) console.warn("contact segment", s.status, await s.text());
+    }
   } catch (e) {
     console.warn("contact error", e);
   }
