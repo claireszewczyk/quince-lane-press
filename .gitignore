@@ -1,0 +1,4 @@
+node_modules/
+.netlify/
+.DS_Store
+books_token.txt
