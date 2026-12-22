@@ -7,6 +7,20 @@ export const READERS_SEGMENT = "520b4709-b4cf-4ddc-afcb-64944e34c974";
 // Topics made before this site that default to opted in ("Sallowmere early copies").
 export const DEFAULT_IN_TOPICS = ["16a16ff5-6d7d-4fc1-be93-d9ec541649c5"];
 
+// D.W. Harlan has his own site (dwharlan.com) and list; release-day emails for him
+// go to the Range Hold readers segment from his own address.
+export const OTHER_AUTHORS = {
+  "dw-harlan": {
+    name: "D.W. Harlan",
+    series: "Range Hold",
+    sender: "D.W. Harlan <harlan@dwharlan.com>",
+    segment: "30941dfe-86e2-4107-b70a-4c2f546cf09a",
+    topic: null,
+    color: "#141414",
+    reason: "you signed up at dwharlan.com"
+  }
+};
+
 export const BOOKS_DIR = "/books/etdwfBZCil5y";
 
 export const PENS = {

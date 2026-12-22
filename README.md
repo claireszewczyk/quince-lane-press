@@ -17,3 +17,13 @@ Free plan limits segments to 3, so every reader goes into one segment, **All rea
 - To email one pen's readers, send a broadcast to All readers and pick that pen's topic. Only readers opted in to it get it.
 - The unsubscribe link in each email opts the reader out of that one pen's topic. They stay on the others they joined.
 - The older "Sallowmere early copies" topic defaults to opted in, so the signup function opts new readers out of it explicitly (`DEFAULT_IN_TOPICS` in `netlify/lib/pens.mjs`).
+
+## Emails after the welcome email
+
+All the copy lives in `netlify/lib/letters.mjs`.
+
+- **Follow-ups (Resend automations).** Each signup fires `qlp.signup.<pen>` with the reader's unsubscribe link. That pen's automation in Resend ("<Pen> follow-ups") sends a letter on day 2 and day 6, and a Book 1 letter on day 10 if Book 1 was already on Amazon at signup. An unsubscribe fires `qlp.unsubscribed` and the automation stops. The letters are Resend templates (aliases like `langdon-2`). To change one, edit `letters.mjs`, run `node scripts/render-templates.mjs`, update the template's HTML in Resend and publish it.
+- **Release days (`netlify/functions/release-mail.mjs`).** Runs every morning at 8:30 Eastern. Each letter in `RELEASES` goes out as a broadcast on its date to that pen's readers (All readers + the pen's topic; D.W. Harlan goes to Range Hold readers from dwharlan.com). It only sends once the book is ready, meaning its ASIN is filled in `netlify/lib/books.mjs`, and only within 3 days of its date. Each broadcast is named `qlp:<id>` and is never sent twice.
+- **Buy links** go through `/buy/<slug>` and `/review/<slug>` (`netlify/functions/buy.mjs`). Until a book has an ASIN they land on an Amazon search for it. Filling in the ASIN in `books.mjs` switches every link at once.
+
+**On release day:** once the book shows on Amazon, put its ASIN in `books.mjs` and push. The release email goes out the next morning at 8:30 (or the same morning if pushed before then).

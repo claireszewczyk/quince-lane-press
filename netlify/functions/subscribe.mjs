@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { PENS, READERS_SEGMENT, DEFAULT_IN_TOPICS } from "../lib/pens.mjs";
 import { DOMAIN, welcomeEmail, unsubscribeUrl } from "../lib/email.mjs";
+import { BOOKS } from "../lib/books.mjs";
+import { SEQUENCES } from "../lib/letters.mjs";
 
 const json = (status, body) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
@@ -100,6 +102,24 @@ export default async (req) => {
     console.error("send", send.status, await send.text());
     return json(502, { ok: false, error: "We couldn't send the email just now. Try again in a few minutes." });
   }
+  // Start this author's follow-up letters (a Resend automation listening for this event).
+  // The day-10 letter about Book 1 only goes out if Book 1 is already on Amazon.
+  const book1 = (SEQUENCES[penId] || []).find((l) => l.book1)?.book1;
+  try {
+    const ev = await fetch("https://api.resend.com/events/send", {
+      method: "POST",
+      headers: { ...headers, "Idempotency-Key": `signup-${idem}` },
+      body: JSON.stringify({
+        event: `qlp.signup.${penId.replace(/-/g, "_")}`,
+        email,
+        payload: { pen: penId, unsub_url: unsub, book1_out: Boolean(book1 && BOOKS[book1]?.asin) }
+      })
+    });
+    if (!ev.ok) console.warn("signup event", ev.status, await ev.text());
+  } catch (e) {
+    console.warn("signup event error", e);
+  }
+
   return json(200, { ok: true, mode: pen.status });
 };
 

@@ -47,6 +47,17 @@ export default async (req) => {
     console.error("unsubscribe", r.status, await r.text());
     return page("We couldn’t finish that", "<p>Something went wrong on our end. Try the link again in a few minutes.</p>", 502);
   }
+  // Tell this author's follow-up automation to stop, so no later letter in the sequence goes out.
+  try {
+    const ev = await fetch("https://api.resend.com/events/send", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ event: "qlp.unsubscribed", email, payload: { pen } })
+    });
+    if (!ev.ok) console.warn("unsubscribe event", ev.status, await ev.text());
+  } catch (e) {
+    console.warn("unsubscribe event error", e);
+  }
   return page("You’re unsubscribed", `<p>You won’t get any more email from ${name}.</p>`);
 };
 
