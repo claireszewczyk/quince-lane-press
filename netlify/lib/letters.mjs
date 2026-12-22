@@ -206,12 +206,12 @@ export const SEQUENCES = {
 // free book to be switched to "live" in pens.mjs.
 // A letter is only sent within 3 days of its date, so a late ASIN never sends a stale email.
 
-const reviewParas = (title, next) => [
+const reviewParas = (title) => [
   `<em>${title}</em> has been out about ten days now. Thank you for reading it.`,
-  "If you've finished it and you'd like to tell other readers what you thought, you can leave a review on Amazon. A sentence or two in your own words is plenty. Whatever you thought, I'd like it to be honest, because honest reviews are the ones that help the next reader decide.",
-  "If you haven't finished it, or reviews aren't your thing, please don't give this another thought.",
-  next
+  "If you've finished it and you'd like to tell other readers what you thought, you can leave a review on Amazon. A sentence or two in your own words is plenty. Whatever you thought, I'd like it to be honest, because honest reviews are the ones that help the next reader decide."
 ];
+const reviewAfter = (next) =>
+  `If you haven't finished it, or reviews aren't your thing, please don't give this another thought. ${next}`;
 
 export const RELEASES = [
   {
@@ -230,7 +230,8 @@ export const RELEASES = [
     id: "range-hold-review", date: "2027-01-15", pen: "dw-harlan", ready: { book: "range-hold" },
     subject: "Thanks for reading Range Hold",
     preview: "If you've finished it, other readers would like to know what you thought.",
-    paras: reviewParas("Range Hold", "Book 2 is on the way, and I'll tell you the day it's out."),
+    paras: reviewParas("Range Hold"),
+    after: reviewAfter("Book 2 is on the way, and I'll tell you the day it's out."),
     button: { label: "Leave a review on Amazon", href: `${SITE}/review/range-hold` },
     signoff: "D.W. Harlan"
   },
@@ -250,7 +251,8 @@ export const RELEASES = [
     id: "debt-in-wood-review", date: "2027-01-17", pen: "poppy-parks", ready: { book: "a-debt-in-wood" },
     subject: "Thank you for reading A Debt in Wood",
     preview: "If you've finished it, other readers would like to know what you thought.",
-    paras: reviewParas("A Debt in Wood", "I'm getting Book 3, <em>A Stone in the Well</em>, ready for February."),
+    paras: reviewParas("A Debt in Wood"),
+    after: reviewAfter("I'm getting Book 3, <em>A Stone in the Well</em>, ready for February."),
     button: { label: "Leave a review on Amazon", href: `${SITE}/review/a-debt-in-wood` },
     signoff: "Warmly,<br>Poppy"
   },
@@ -269,7 +271,8 @@ export const RELEASES = [
     id: "widowed-rancher-review", date: "2027-01-22", pen: "abigail-rowe", ready: { book: "widowed-rancher" },
     subject: "Thank you for reading Lydia and Wade's story",
     preview: "If you've finished it, other readers would like to know what you thought.",
-    paras: reviewParas("A Bride for the Widowed Rancher", "Book 2, <em>A Bride for the Sheriff</em>, is coming in February."),
+    paras: reviewParas("A Bride for the Widowed Rancher"),
+    after: reviewAfter("Book 2, <em>A Bride for the Sheriff</em>, is coming in February."),
     button: { label: "Leave a review on Amazon", href: `${SITE}/review/widowed-rancher` },
     signoff: "Warmly,<br>Abigail"
   },
@@ -300,7 +303,8 @@ export const RELEASES = [
     id: "out-of-the-fold-review", date: "2027-01-24", pen: "rosa-dellinger", ready: { book: "out-of-the-fold" },
     subject: "Thank you for reading Out of the Fold",
     preview: "If you've finished it, other readers would like to know what you thought.",
-    paras: reviewParas("Out of the Fold", "Book 2, Jo's story, is coming in February."),
+    paras: reviewParas("Out of the Fold"),
+    after: reviewAfter("Book 2, Jo's story, is coming in February."),
     button: { label: "Leave a review on Amazon", href: `${SITE}/review/out-of-the-fold` },
     signoff: "Grace and peace,<br>Rosa"
   },
@@ -319,7 +323,8 @@ export const RELEASES = [
     id: "leeward-passage-review", date: "2027-01-29", pen: "cw-langdon", ready: { book: "leeward-passage" },
     subject: "Thanks for sailing with Tom",
     preview: "If you've finished Leeward Passage, other readers would like to know what you thought.",
-    paras: reviewParas("Leeward Passage", "Book 2, <em>The Bight of Léogâne</em>, is coming in February."),
+    paras: reviewParas("Leeward Passage"),
+    after: reviewAfter("Book 2, <em>The Bight of Léogâne</em>, is coming in February."),
     button: { label: "Leave a review on Amazon", href: `${SITE}/review/leeward-passage` },
     signoff: "Fair winds,<br>C.W. Langdon"
   },
@@ -338,7 +343,8 @@ export const RELEASES = [
     id: "dead-mans-traps-review", date: "2027-01-31", pen: "hollis-teague", ready: { book: "dead-mans-traps" },
     subject: "Thanks for riding along with Eli",
     preview: "If you've finished Dead Man's Traps, other readers would like to know what you thought.",
-    paras: reviewParas("Dead Man's Traps", "Book 2, <em>No Goods Came</em>, is coming in February."),
+    paras: reviewParas("Dead Man's Traps"),
+    after: reviewAfter("Book 2, <em>No Goods Came</em>, is coming in February."),
     button: { label: "Leave a review on Amazon", href: `${SITE}/review/dead-mans-traps` },
     signoff: "Hollis"
   }
