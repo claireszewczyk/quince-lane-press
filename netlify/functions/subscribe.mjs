@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { PENS, READERS_SEGMENT } from "../lib/pens.mjs";
+import { PENS, READERS_SEGMENT, DEFAULT_IN_TOPICS } from "../lib/pens.mjs";
 import { DOMAIN, welcomeEmail, unsubscribeUrl } from "../lib/email.mjs";
 
 const json = (status, body) =>
@@ -40,6 +40,11 @@ export default async (req) => {
   // Someone already on file (signed up for another author) gets this topic added.
   // A failure here doesn't stop the book from going out.
   const api = "https://api.resend.com";
+  // Older topics that default to opted in (from before this site). New readers stay out of them.
+  const topicsFor = (p) => [
+    { id: p.topic, subscription: "opt_in" },
+    ...DEFAULT_IN_TOPICS.map((id) => ({ id, subscription: "opt_out" }))
+  ];
   const who = encodeURIComponent(email);
   try {
     const r = await fetch(`${api}/contacts`, {
@@ -50,7 +55,7 @@ export default async (req) => {
         unsubscribed: false,
         properties: { pen_name: penId },
         segments: [{ id: READERS_SEGMENT }],
-        topics: [{ id: pen.topic, subscription: "opt_in" }]
+        topics: topicsFor(pen)
       })
     });
     if (!r.ok) {

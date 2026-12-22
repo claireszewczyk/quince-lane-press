@@ -4,6 +4,8 @@
 // Resend: every reader goes in one segment, and each author has an opt-out topic.
 // A broadcast to READERS_SEGMENT scoped to an author's topic reaches only that author's readers.
 export const READERS_SEGMENT = "520b4709-b4cf-4ddc-afcb-64944e34c974";
+// Topics made before this site that default to opted in ("Sallowmere early copies").
+export const DEFAULT_IN_TOPICS = ["16a16ff5-6d7d-4fc1-be93-d9ec541649c5"];
 
 export const BOOKS_DIR = "/books/etdwfBZCil5y";
 
